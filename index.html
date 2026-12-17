@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafli Ahmad Fauzi — Fullstack Developer &amp; QA</title>
+  <meta name="description" content="Portofolio Rafli Ahmad Fauzi — Mahasiswa RPL semester 5, Fullstack Developer, Quality Assurance, dan Software Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-muted: #f4f3ef;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e5e4de;
+      --gold: #a67c37;
+      --gold-soft: #f5efe2;
+      --gold-border: #dfd0b0;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.05);
+      --radius: 10px;
+      --max-w: 920px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-muted: #202024;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --gold: #d4af63;
+      --gold-soft: #262118;
+      --gold-border: #4a3d24;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    /* Hero: Minimal Tipografi */
+    .hero {
+      padding: 96px 0 84px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      max-width: 620px;
+      font-size: 1.025rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background-color: var(--gold);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #111113;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* About */
+    .about-text {
+      max-width: 720px;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    /* Skills: Tag per kategori */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .skill-group {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .skill-group-title {
+      font-size: 0.925rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Projects: Grid cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .project-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background-color: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-preview {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-muted);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-preview:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .project-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact */
+    .contact-desc {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Modal Preview Project */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(17, 17, 19, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .modal-body-text {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-meta-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive: 1 kolom di HP (< 768px) */
+    @media (max-width: 767px) {
+      .nav-links a {
+        display: none;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .hero {
+        padding: 64px 0 56px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Rafli Ahmad Fauzi
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ubah tema warna">
+          Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-badge">Open for Internship</div>
+        <h1 class="hero-title">Rafli Ahmad Fauzi</h1>
+        <p class="hero-role">Fullstack Developer · Quality Assurance · Software Engineer</p>
+        <p class="hero-tagline">
+          Mahasiswa Rekayasa Perangkat Lunak semester 5 yang berfokus membangun aplikasi web yang terstruktur, fungsional, dan teruji kualitasnya.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">Lihat Project</a>
+          <a href="#contact" class="btn-secondary">Hubungi Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <p class="section-label">01 / About</p>
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-text">
+          <p>
+            Saya adalah mahasiswa Rekayasa Perangkat Lunak (RPL) semester 5 yang saat ini sedang mencari kesempatan magang/internship di bidang Fullstack Development, Quality Assurance (QA), maupun Software Engineering.
+          </p>
+          <p>
+            Saya terbiasa mengerjakan pengembangan web dari sisi antarmuka hingga logika server dan basis data menggunakan Laravel, Flask, maupun React, sekaligus memastikan keandalan sistem melalui penyusunan test case, manual testing, dan API testing menggunakan Postman.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <p class="section-label">02 / Skills</p>
+        <h2 class="section-title">Keahlian &amp; Teknologi</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">Front-End</h3>
+            <div class="skill-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">React</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">Back-End &amp; Database</h3>
+            <div class="skill-tags">
+              <span class="tag">PHP</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">SQLite</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">Quality Assurance</h3>
+            <div class="skill-tags">
+              <span class="tag">Manual Testing</span>
+              <span class="tag">Test Case</span>
+              <span class="tag">Postman API Testing</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">Design &amp; Tools</h3>
+            <div class="skill-tags">
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Git &amp; GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-label">03 / Projects</p>
+        <h2 class="section-title">Proyek Pilihan</h2>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <p class="section-label">04 / Contact</p>
+        <h2 class="section-title">Mari Terhubung</h2>
+        <p class="contact-desc">
+          Terbuka untuk diskusi seputar peluang magang, kolaborasi proyek, maupun posisi Junior Fullstack Developer dan QA.
+        </p>
+        <div class="contact-links">
+          <a href="https://github.com/Rheelz17" target="_blank" rel="noopener noreferrer" class="contact-item">
+            GitHub — @Rheelz17
+          </a>
+          <a href="https://www.linkedin.com/in/raflifauzi/" target="_blank" rel="noopener noreferrer" class="contact-item">
+            LinkedIn — Rafli Fauzi
+          </a>
+          <a href="mailto:rafliahmadf17@gmail.com" class="contact-item">
+            Email — rafliahmadf17@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="currentYear"></span> Rafli Ahmad Fauzi. Dibuat dengan HTML, CSS &amp; JavaScript murni.
+    </div>
+  </footer>
+
+  <!-- Modal Preview Project -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Judul Project</h3>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Tutup modal">&times;</button>
+      </div>
+      <p id="modalDesc" class="modal-body-text"></p>
+      <div>
+        <p class="modal-meta-label">Tech Stack</p>
+        <div id="modalTech" class="project-tech"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalCloseBtn" type="button" class="btn-secondary">Tutup</button>
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Buka GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA PROJECTS (Array of Objects — siap untuk GitHub API)
+    // =========================================================
+    const projects = [
+      {
+        judul: "Sibasta",
+        deskripsi: "Sistem analisis bank sampah untuk pencatatan transaksi, pengelolaan data nasabah, dan pemantauan laporan berbasis web.",
+        tech: "HTML, CSS, JS, Python, Flask, SQLite",
+        link: "https://github.com/Rheelz17/sibasta"
+      },
+      {
+        judul: "Tskuy Smart Kasir",
+        deskripsi: "Sistem Point of Sale (POS) kasir warkop untuk mencatat pesanan, menghitung total transaksi otomatis, dan rekap penjualan.",
+        tech: "HTML, CSS, JS, PHP, Laravel, MySQL",
+        link: "https://github.com/Rheelz17/tskuy-smart-kasir"
+      },
+      {
+        judul: "Soziolazz",
+        deskripsi: "Landing page UMKM produk kecantikan dan parfum dengan fokus pada tampilan katalog produk yang bersih dan responsif.",
+        tech: "HTML, CSS, JS, React",
+        link: "https://github.com/Rheelz17/soziolazz"
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    function createTechPills(techString) {
+      return techString
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .map((item) => `<span class="tech-pill">${item}</span>`)
+        .join("");
+    }
+
+    function renderCard(project, index) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      card.innerHTML = `
+        <div>
+          <h3 class="project-title">${project.judul}</h3>
+          <p class="project-desc">${project.deskripsi}</p>
+          <div class="project-tech">
+            ${createTechPills(project.tech)}
+          </div>
+        </div>
+        <div class="project-footer">
+          <button type="button" class="btn-preview" data-index="${index}">Preview Detail</button>
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &rarr;</a>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderProjects(list) {
+      projectsGrid.innerHTML = "";
+      list.forEach((project, index) => {
+        projectsGrid.appendChild(renderCard(project, index));
+      });
+    }
+
+    renderProjects(projects);
+
+    // =========================================================
+    // 2. INTERAKSI 1: Dark Mode Toggle (dengan localStorage)
+    // =========================================================
+    const themeToggle = document.getElementById("themeToggle");
+    const rootElement = document.documentElement;
+    const savedTheme = localStorage.getItem("cv-theme");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        rootElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "Light Mode";
+      } else {
+        rootElement.removeAttribute("data-theme");
+        themeToggle.textContent = "Dark Mode";
+      }
+    }
+
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = rootElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem("cv-theme", nextTheme);
+    });
+
+    // =========================================================
+    // 3. INTERAKSI 2: Modal Preview Project
+    // =========================================================
+    const projectModal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTech = document.getElementById("modalTech");
+    const modalLink = document.getElementById("modalLink");
+    const modalClose = document.getElementById("modalClose");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function openProjectModal(project) {
+      modalTitle.textContent = project.judul;
+      modalDesc.textContent = project.deskripsi;
+      modalTech.innerHTML = createTechPills(project.tech);
+      modalLink.href = project.link;
+      projectModal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    projectsGrid.addEventListener("click", (event) => {
+      const previewBtn = event.target.closest(".btn-preview");
+      if (!previewBtn) return;
+
+      const index = Number(previewBtn.dataset.index);
+      const selectedProject = projects[index];
+      if (selectedProject) {
+        openProjectModal(selectedProject);
+      }
+    });
+
+    modalClose.addEventListener("click", closeProjectModal);
+    modalCloseBtn.addEventListener("click", closeProjectModal);
+
+    projectModal.addEventListener("click", (event) => {
+      if (event.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && projectModal.classList.contains("is-open")) {
+        closeProjectModal();
+      }
+    });
+
+    // Tahun footer otomatis
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
